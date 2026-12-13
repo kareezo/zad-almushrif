@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>زاد المشرف</title>
+<meta name="theme-color" content="#356084">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="زاد المشرف">
+<meta name="description" content="دليل عربي للرحلات والسفرات: لكل مدينة استراحاتها ومستضافوها وزياراتها وكشتاتها ومطاعمها، مع أزرار اتصال وخرائط وبحث. ويستطيع من لديه صلاحية أن يضيف ويعدّل ويحذف. يشبه تطبيق أدلة السفر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f8fa,#0e1a24);--card:light-dark(#fff,#16273a);--ink:light-dark(#1d3346,#e6eef4);--mute:light-dark(#5b6b72,#9fb2b8);--line:light-dark(#dbe4ea,#2a4258);--brown:light-dark(#356084,#8fb8dc);--sea:light-dark(#dff4f1,#123a3f);--mag:light-dark(#34beae,#34beae)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Alexandria",system-ui,sans-serif;overflow-x:clip}
+header{background:light-dark(#fff,#13222f);color:#356084;padding:calc(16px + env(safe-area-inset-top)) 16px 18px;border-bottom:6px solid #34beae}
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:12px}.hd img{height:72px;width:auto;background:#fff;border-radius:14px;padding:4px 8px}.hd>div{flex:1}
+#mode{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.w{max-width:1100px;margin:0 auto}
+h1{font:700 30px/1.15 "Alexandria",sans-serif;margin:0;color:var(--brown)}
+header p{margin:4px 0 0;color:var(--mute)}
+input[type=search]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid #cfe0ea;background:#fff;color:#1d3346}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
+nav button{flex:none;font:600 15px "Alexandria",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:18px 16px 60px}
+h2{font:700 24px/1.3 "Alexandria",sans-serif;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.city{display:block;text-align:start;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;min-height:44px}
+.city b{display:block;font:600 20px "Alexandria",sans-serif}
+.city small{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:13px;padding:2px 10px;border-radius:10px;background:var(--sea)}
+.tag.thin{background:transparent;border:1px dashed var(--brown);color:var(--brown)}
+.city{border-top:4px solid #34beae}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden}
+.sec summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:8px;min-height:44px}
+.sec summary::-webkit-details-marker{display:none}
+.sec summary span{font-weight:400;font-size:14px;color:var(--mute)}
+.empty{margin:0 16px 16px;padding:18px;border:2px dashed var(--line);border-radius:12px;color:var(--mute);text-align:center}
+.tpl{border:2px dashed var(--mag);border-radius:16px;padding:16px;background:var(--card);margin:12px 0}
+.tpl h3{margin:0 0 2px;font-size:18px}
+.tpl .n{color:var(--mute);margin:0 0 10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;background:var(--ink);color:var(--bg)}
+.acts span.m{background:var(--mag);color:#fff}
+.src{font-size:13px;color:var(--mute);margin-top:8px}
+.note{background:var(--sea);border-radius:14px;padding:14px 16px;margin:16px 0}
+.back{font:inherit;background:none;border:0;color:var(--brown);font-weight:700;cursor:pointer;min-height:44px;padding:0}
+.add{font:600 15px "Alexandria",sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--brown);color:#fff;cursor:pointer}
+.sec .add{margin:0 16px 16px}
+.items{display:grid;gap:10px;padding:0 16px 16px}
+.it{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.it h3{margin:0;font-size:17px}.it p{margin:2px 0 8px;color:var(--mute);white-space:pre-line}
+.acts a,.acts button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;font:600 15px "Alexandria",sans-serif;background:var(--ink);color:var(--bg);text-decoration:none;border:0;cursor:pointer}
+.acts a.m{background:#34beae;color:#0b2a33}.acts button.e{background:transparent;color:var(--brown);border:1px solid var(--line)}
+.ph{font-size:13px;color:var(--mute);direction:ltr;unicode-bidi:isolate}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+dialog form{padding:18px;display:grid;gap:10px}
+dialog label{display:grid;gap:4px;font-weight:600;font-size:14px}
+dialog input,dialog select,dialog textarea{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.del{background:transparent!important;color:#c0392b!important;border:1px solid #c0392b!important}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.chips button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.status{font-size:13px;color:var(--mute);margin:0 0 10px}
+@media(max-width:480px){.hd{gap:10px}.hd img{height:52px;padding:2px 6px}h1{font-size:24px;white-space:nowrap}header p{font-size:13px}}
+.lbl{display:inline-block;font-size:13px;color:var(--mag);font-weight:700;margin-bottom:6px}
+</style>
+<script>try{const t=localStorage.getItem("zad-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header><div class="w">
+<div class="hd"><img src="logo.png" alt="جيل العطاء"><div><h1>زاد المشرف</h1>
+<p>دليل السفرات والمبيتات لبرنامج تطوير</p></div><button id="mode" type="button" aria-label="الوضع الليلي">☾</button></div>
+<input type="search" id="q" placeholder="ابحث عن استراحة، مستضاف، مدينة، رقم…" aria-label="بحث">
+</div></header>
+<nav><div class="w" id="tabs"></div></nav>
+<main><div class="w" id="view"></div></main>
+<dialog id="pdlg"><form id="pf" method="dialog"><h2 style="margin:0">رمز التعديل</h2><p class="status" style="margin:0">اكتب الرمز الذي وصلك من مشرف القروب لتتمكن من الإضافة والتعديل على هذا الجهاز.</p><label>الرمز<input id="pcode" autocomplete="off" required dir="ltr"></label><p id="perr" class="status"></p><div class="row"><button class="add" type="submit" id="psave">دخول</button><button class="add" type="button" id="pcancel" style="background:transparent;color:var(--ink);border:1px solid var(--line)">إلغاء</button></div></form></dialog>
+<dialog id="dlg"><form id="f" method="dialog">
+<h2 id="ft" style="margin:0">إضافة</h2>
+<label>المدينة<select name="city" id="fcity"></select></label>
+<label>القسم<select name="sec" id="fsec"></select></label>
+<label>الاسم<input name="name" required maxlength="120"></label>
+<label>الجوال<input name="phone" inputmode="tel" maxlength="40" dir="ltr"></label>
+<label>رابط الموقع (قوقل ماب)<input name="map" type="url" maxlength="400" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label>
+<label>ملاحظات<textarea name="note" rows="3" maxlength="800"></textarea></label>
+<label>المصدر<input name="src" maxlength="120" placeholder="مثال: دليل شقراء، ١٤٤٤"></label>
+<p id="ferr" class="status"></p>
+<div class="row"><div style="display:flex;gap:8px"><button class="add" id="fsave" type="submit">حفظ</button><button class="add e" type="button" id="fcancel" style="background:transparent;color:var(--ink);border:1px solid var(--line)">إلغاء</button></div><button class="add del" type="button" id="fdel">حذف</button></div>
+</form></dialog>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const SECS={rest:'الاستراحات والسكن',host:'المستضافون',visit:'الزيارات والفعاليات',kashta:'الكشتات والمتنزهات',sport:'الملاعب والمسابح',food:'المطاعم',org:'الجمعيات والجهات',ask:'للاستفسار والتنسيق'};
+const GSECS={guides:'أدلة الرحلات',bus:'أرقام الباصات',lib:'مكتبات الرياض',other:'موارد أخرى'};
+const CITIES=[
+{id:'zulfi',n:'الزلفي',s:'دليل الزلفي + مشاركات',k:['rest','visit','kashta','sport','food','host']},
+{id:'shaqra',n:'شقراء',s:'دليل شقراء، الإصدار الثاني والثالث',k:['rest','host','visit','kashta','food','ask']},
+{id:'huraymila',n:'حريملاء',s:'دليل حريملاء ١٤٤٤',k:['rest','host','visit','kashta','food']},
+{id:'majmaah',n:'المجمعة وسدير',s:'دليل «الجواهر المجمّعة»',k:['rest','visit','host','sport','org','food','kashta']},
+{id:'ghat',n:'الغاط',s:'مشاركات متفرقة',k:['visit'],thin:1},
+{id:'east',n:'الشرقية',s:'الدمام والخبر والجبيل',k:['rest','visit','host','sport']},
+{id:'ahsa',n:'الأحساء',s:'مشاركات متفرقة',k:['rest'],thin:1},
+{id:'abha',n:'أبها وعسير',s:'مواقع من رحلات أبها',k:['rest','kashta','sport']},
+{id:'riyadh',n:'الرياض وما حولها',s:'استراحات اللقاءات',k:['rest','kashta','sport']},
+{id:'hail',n:'حائل',s:'محتوى قليل في المحادثة',k:['host'],thin:1},
+{id:'qassim',n:'القصيم وعنيزة',s:'محتوى قليل في المحادثة',k:['host'],thin:1},
+{id:'madinah',n:'المدينة وينبع',s:'ملف تجربة رحلة',k:['visit'],thin:1}
+];
+const TABS=[['home','الوجهات'],['all-rest','كل الاستراحات'],['all-host','كل المستضافين'],['general','أدلة عامة']];
+const $=s=>document.querySelector(s),v=$('#view'),dlg=$('#dlg'),F=$('#f');
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let db=null,items=[],canWrite=true,loaded=false,editing=null,filt='',q='';
+const cityName=id=>id==='general'?'عام':(CITIES.find(c=>c.id===id)||{}).n||id;
+const secName=(s)=>SECS[s]||GSECS[s]||s;
+function card(d){const tel=(d.phone||'').replace(/[^\d+]/g,'');const wa=tel.replace(/^\+/,'').replace(/^0/,'966');
+return `<div class="it"><h3>${esc(d.name)}</h3>${d.phone?`<div class="ph">${esc(d.phone)}</div>`:''}${d.note?`<p>${esc(d.note)}</p>`:''}<div class="acts">${tel?`<a href="tel:${esc(tel)}">اتصال</a><a href="https://wa.me/${esc(wa)}">واتساب</a>`:''}${/^https:\/\//.test(d.map||'')?`<a class="m" href="${esc(d.map)}">الموقع</a>`:''}${canWrite?`<button class="e" data-edit="${esc(d.id)}">تعديل</button>`:''}</div>${d.src?`<div class="src">المصدر: ${esc(d.src)}</div>`:''}</div>`}
+function match(d){if(!q)return true;return [d.name,d.phone,d.note,d.src,cityName(d.city),secName(d.sec)].join(' ').toLowerCase().includes(q)}
+function secBlock(city,sec,open){const L=items.filter(d=>d.city===city&&d.sec===sec&&match(d));
+return `<details class="sec"${open||q?' open':''}><summary>${secName(sec)}<span>${L.length} عنصر</span></summary><div class="items">${L.map(card).join('')||`<div class="empty" style="margin:0">${loaded?'لا يوجد شيء بعد':'جارٍ التحميل…'}</div>`}</div>${canWrite?`<button class="add" data-add="${city}|${sec}">+ إضافة</button>`:''}</details>`}
+function tabs(cur){$('#tabs').innerHTML=TABS.map(([h,t])=>`<button data-h="${h}" aria-current="${h===cur}">${t}</button>`).join('')}
+function status(){return db?'':`<p class="status">${loaded?'نسخة للقراءة: الإضافة المشتركة تُفعّل قريبًا.':'جارٍ التحميل…'}</p>`}
+function home(){tabs('home');
+if(q){const L=items.filter(match);v.innerHTML=`<h2>نتائج البحث</h2><p class="sub">${L.length} نتيجة</p><div class="items" style="padding:0">${L.map(d=>`<div><div class="src">${esc(cityName(d.city))} · ${esc(secName(d.sec))}</div>${card(d)}</div>`).join('')}</div>`;return}
+v.innerHTML=`${status()}<h2>الوجهات</h2><p class="sub">اختر مدينة لترى استراحاتها ومستضافيها وزياراتها.</p><div class="grid">${CITIES.map(c=>{const n=items.filter(d=>d.city===c.id).length;return `<button class="city" data-h="city-${c.id}"><b>${c.n}</b><small>${c.s} · ${n} عنصر</small><div class="tags">${c.k.map(k=>`<span class="tag${c.thin?' thin':''}">${SECS[k]}</span>`).join('')}</div></button>`}).join('')}</div><div class="note">الوجهات ذات الإطار المنقّط محتواها قليل في المحادثة. أي شخص لديه صلاحية التعديل يستطيع الإضافة من داخل صفحة المدينة.</div>`}
+function city(id){const c=CITIES.find(x=>x.id===id);if(!c)return home();tabs('');
+const extra=[...new Set(items.filter(d=>d.city===id).map(d=>d.sec))].filter(s=>!c.k.includes(s));
+v.innerHTML=`${status()}<button class="back" data-h="home">→ كل الوجهات</button><h2>${c.n}</h2><p class="sub">${c.s}</p>${[...c.k,...extra].map((k,i)=>secBlock(id,k,i===0)).join('')}${canWrite?`<p class="sub">قسم آخر؟ اضغط «+ إضافة» واختر القسم من القائمة.</p>`:''}`}
+function list(sec,t,cur){tabs(cur);const L=items.filter(d=>d.sec===sec&&(!filt||d.city===filt)&&match(d));
+v.innerHTML=`${status()}<h2>${t}</h2><p class="sub">${L.length} عنصر من كل المدن</p><div class="chips"><button data-f="" aria-pressed="${!filt}">الكل</button>${CITIES.map(c=>`<button data-f="${c.id}" aria-pressed="${filt===c.id}">${c.n}</button>`).join('')}</div><div class="items" style="padding:0">${L.map(d=>`<div><div class="src">${esc(cityName(d.city))}</div>${card(d)}</div>`).join('')||`<div class="empty" style="margin:0">${loaded?'لا يوجد شيء بعد':'جارٍ التحميل…'}</div>`}</div>`}
+function gen(){tabs('general');v.innerHTML=`${status()}<h2>أدلة عامة</h2><p class="sub">موارد لا ترتبط بمدينة واحدة.</p>${Object.keys(GSECS).map((k,i)=>secBlock('general',k,i===0)).join('')}`}
+function render(){const h=location.hash.slice(1)||'home';if(h.startsWith('city-'))city(h.slice(5));else if(h==='all-rest')list('rest','كل الاستراحات','all-rest');else if(h==='all-host')list('host','كل المستضافين','all-host');else if(h==='general')gen();else home()}
+function route(){render();scrollTo(0,0)}
+function openForm(d,city,sec){editing=d||null;$('#ft').textContent=d?'تعديل':'إضافة';$('#fdel').hidden=!d;$('#ferr').textContent='';
+const c=d?d.city:city,s=d?d.sec:sec;
+$('#fcity').innerHTML=[...CITIES.map(x=>[x.id,x.n]),['general','أدلة عامة']].map(([i,n])=>`<option value="${i}"${i===c?' selected':''}>${n}</option>`).join('');
+const fill=()=>{const g=$('#fcity').value==='general';const S=g?GSECS:SECS;$('#fsec').innerHTML=Object.entries(S).map(([i,n])=>`<option value="${i}"${i===s?' selected':''}>${n}</option>`).join('')};fill();$('#fcity').onchange=fill;
+for(const k of['name','phone','map','note','src'])F.elements[k].value=d?d[k]||'':'';dlg.showModal()}
+F.addEventListener('submit',async e=>{e.preventDefault();if(!db){$('#ferr').textContent='الحفظ المشترك غير مفعّل بعد.';return}
+const o={};for(const k of['city','sec','name','phone','map','note','src'])o[k]=F.elements[k].value.trim();
+if(o.map&&!/^https:\/\//.test(o.map)){$('#ferr').textContent='رابط الموقع يجب أن يبدأ بـ https://';return}
+o.updated=Date.now();$('#fsave').disabled=true;
+try{if(editing)await db.doc('items/'+editing.id).set({...(({id,...r})=>r)(editing),...o,created:editing.created||o.updated});else{o.created=o.updated;await db.collection('items').add(o)}dlg.close()}
+catch(err){$('#ferr').textContent='تعذّر الحفظ. قد لا تملك صلاحية التعديل على هذا التطبيق.'}
+$('#fsave').disabled=false});
+$('#fcancel').onclick=()=>dlg.close();
+$('#fdel').onclick=async()=>{if(!editing)return;if($('#fdel').dataset.sure!=='1'){$('#fdel').dataset.sure='1';$('#fdel').textContent='تأكيد الحذف';return}
+try{await db.doc('items/'+editing.id).set({deleted:true,updated:Date.now()});dlg.close()}catch(e){$('#ferr').textContent='تعذّر الحذف.'}};
+dlg.addEventListener('close',()=>{$('#fdel').dataset.sure='';$('#fdel').textContent='حذف'});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-h],[data-add],[data-edit],[data-f]');if(!b)return;
+if(b.dataset.h!=null)location.hash=b.dataset.h;
+else if(b.dataset.add){const[c,s]=b.dataset.add.split('|');openForm(null,c,s)}
+else if(b.dataset.edit){openForm(items.find(d=>d.id===b.dataset.edit))}
+else if(b.dataset.f!=null){filt=b.dataset.f;render()}});
+$('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();if(q&&location.hash&&!location.hash.startsWith('#home')&&!location.hash.startsWith('#all')&&!location.hash.startsWith('#general')&&!location.hash.startsWith('#city'))location.hash='home';render()});
+const md=$('#mode');const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const paint=()=>{const d=isDark();md.textContent=d?'☀':'☾';md.setAttribute('aria-label',d?'الوضع النهاري':'الوضع الليلي')};paint();
+md.onclick=()=>{const t=isDark()?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('zad-theme',t)}catch(e){}paint()};
+addEventListener('hashchange',route);route();
+const t=setTimeout(()=>{loaded=true;render()},10000);
+let editor=false;try{editor=localStorage.getItem('zad-editor')==='1'}catch(e){}
+let live=false,fdb=null,auth=null;
+let base=[],over=new Map();
+function merge(){const m=new Map(base.map(d=>[d.id,d]));for(const[k,v]of over)m.set(k,{id:k,...v});items=[...m.values()].filter(d=>!d.deleted&&d.name);items.sort((a,b)=>(a.created||0)-(b.created||0));if(!dlg.open)render()}
+fetch('data.json').then(r=>r.json()).then(L=>{base=L.map((d,i)=>({id:'i'+String(i).padStart(3,'0'),created:1765600000000+i,...d}));loaded=true;clearTimeout(t);merge()}).catch(()=>{});
+
+if(window.FB_CONFIG&&window.firebase){try{firebase.initializeApp(window.FB_CONFIG);fdb=firebase.firestore();auth=firebase.auth();
+fdb.collection('items').onSnapshot(sn=>{live=true;over=new Map(sn.docs.map(x=>[x.id,x.data()]));merge()},e=>console.warn(e));
+db={doc:p=>fdb.doc(p),collection:p=>fdb.collection(p)};
+auth.onAuthStateChanged(u=>{if(!u)editor=false;render()});
+}catch(e){console.warn(e)}}
+canWrite=true;
+const pd=$('#pdlg');let pending=null;
+async function ensureEditor(){if(!fdb){alertMsg('الإضافة المشتركة لم تُفعّل بعد.');return false}
+if(editor&&auth.currentUser)return true;
+return new Promise(res=>{pending=res;$('#perr').textContent='';$('#pcode').value='';pd.showModal()})}
+function alertMsg(m){$('#ferr').textContent=m}
+$('#pcancel').onclick=()=>{pd.close();pending&&pending(false);pending=null};
+$('#pf').addEventListener('submit',async e=>{e.preventDefault();$('#psave').disabled=true;
+try{const c=await auth.signInAnonymously();await fdb.doc('editors/'+c.user.uid).set({code:$('#pcode').value.trim()});
+editor=true;try{localStorage.setItem('zad-editor','1')}catch(e){}pd.close();pending&&pending(true);pending=null}
+catch(err){$('#perr').textContent='الرمز غير صحيح، أو لم تُفعّل الخدمة بعد.';try{await auth.signOut()}catch(e){}}
+$('#psave').disabled=false});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-add],[data-edit]');if(!b)return;e.stopImmediatePropagation();
+if(!(await ensureEditor()))return;
+if(b.dataset.add){const[c,s]=b.dataset.add.split('|');openForm(null,c,s)}else openForm(items.find(d=>d.id===b.dataset.edit))},true);
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
