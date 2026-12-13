@@ -93,7 +93,10 @@ dialog input,dialog select,dialog textarea{font:inherit;font-size:16px;padding:1
 <label>القسم<select name="sec" id="fsec"></select></label>
 <label>الاسم<input name="name" required maxlength="120"></label>
 <label>الجوال<input name="phone" inputmode="tel" maxlength="40" dir="ltr"></label>
-<label>رابط الموقع (قوقل ماب)<input name="map" type="url" maxlength="400" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label>
+<label>رابط الموقع على قوقل ماب (اختياري)<input name="map" type="url" maxlength="400" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label>
+<label>رابط ملف أو مستند (اختياري)<input name="link" type="url" maxlength="600" dir="ltr" placeholder="https://drive.google.com/..."></label>
+<label>إرفاق ملف (اختياري، حتى ٦٠٠ كيلوبايت)<input id="ffile" type="file" accept=".doc,.docx,.pdf,.xls,.xlsx,.ppt,.pptx,.txt,image/*"></label>
+<p id="fcur" class="status" style="margin:0"></p>
 <label>ملاحظات<textarea name="note" rows="3" maxlength="800"></textarea></label>
 <label>المصدر<input name="src" maxlength="120" placeholder="مثال: دليل شقراء، ١٤٤٤"></label>
 <p id="ferr" class="status"></p>
@@ -106,7 +109,7 @@ dialog input,dialog select,dialog textarea{font:inherit;font-size:16px;padding:1
 <script>
 {
 const SECS={rest:'الاستراحات والسكن',host:'المستضافون',visit:'الزيارات والفعاليات',kashta:'الكشتات والمتنزهات',sport:'الملاعب والمسابح',food:'المطاعم',org:'الجمعيات والجهات',ask:'للاستفسار والتنسيق'};
-const GSECS={guides:'أدلة الرحلات',bus:'أرقام الباصات',lib:'مكتبات الرياض',other:'موارد أخرى'};
+const GSECS={guides:'أدلة الرحلات',files:'نماذج وملفات',bus:'أرقام الباصات',lib:'مكتبات الرياض',other:'موارد أخرى'};
 const CITIES=[
 {id:'zulfi',n:'الزلفي',s:'دليل الزلفي + مشاركات',k:['rest','visit','kashta','sport','food','host']},
 {id:'shaqra',n:'شقراء',s:'دليل شقراء، الإصدار الثاني والثالث',k:['rest','host','visit','kashta','food','ask']},
@@ -128,7 +131,7 @@ let db=null,items=[],canWrite=true,loaded=false,editing=null,filt='',q='';
 const cityName=id=>id==='general'?'عام':(CITIES.find(c=>c.id===id)||{}).n||id;
 const secName=(s)=>SECS[s]||GSECS[s]||s;
 function card(d){const tel=(d.phone||'').replace(/[^\d+]/g,'');const wa=tel.replace(/^\+/,'').replace(/^0/,'966');
-return `<div class="it"><h3>${esc(d.name)}</h3>${d.phone?`<div class="ph">${esc(d.phone)}</div>`:''}${d.note?`<p>${esc(d.note)}</p>`:''}<div class="acts">${tel?`<a href="tel:${esc(tel)}">اتصال</a><a href="https://wa.me/${esc(wa)}">واتساب</a>`:''}${/^https:\/\//.test(d.map||'')?`<a class="m" href="${esc(d.map)}">الموقع</a>`:''}${canWrite?`<button class="e" data-edit="${esc(d.id)}">تعديل</button>`:''}</div>${d.src?`<div class="src">المصدر: ${esc(d.src)}</div>`:''}</div>`}
+return `<div class="it"><h3>${esc(d.name)}</h3>${d.phone?`<div class="ph">${esc(d.phone)}</div>`:''}${d.note?`<p>${esc(d.note)}</p>`:''}<div class="acts">${tel?`<a href="tel:${esc(tel)}">اتصال</a><a href="https://wa.me/${esc(wa)}">واتساب</a>`:''}${/^https:\/\//.test(d.map||'')?`<a class="m" href="${esc(d.map)}">الموقع</a>`:''}${/^https:\/\//.test(d.link||'')?`<a href="${esc(d.link)}" target="_blank" rel="noopener">فتح الرابط</a>`:''}${d.file&&d.file.data?`<button data-dl="${esc(d.id)}">تحميل ${esc(d.file.name||'الملف')}</button>`:''}${canWrite?`<button class="e" data-edit="${esc(d.id)}">تعديل</button>`:''}</div>${d.src?`<div class="src">المصدر: ${esc(d.src)}</div>`:''}</div>`}
 function match(d){if(!q)return true;return [d.name,d.phone,d.note,d.src,cityName(d.city),secName(d.sec)].join(' ').toLowerCase().includes(q)}
 function secBlock(city,sec,open){const L=items.filter(d=>d.city===city&&d.sec===sec&&match(d));
 return `<details class="sec"${open||q?' open':''}><summary>${secName(sec)}<span>${L.length} عنصر</span></summary><div class="items">${L.map(card).join('')||`<div class="empty" style="margin:0">${loaded?'لا يوجد شيء بعد':'جارٍ التحميل…'}</div>`}</div>${canWrite?`<button class="add" data-add="${city}|${sec}">+ إضافة</button>`:''}</details>`}
@@ -149,9 +152,14 @@ function openForm(d,city,sec){editing=d||null;$('#ft').textContent=d?'تعديل
 const c=d?d.city:city,s=d?d.sec:sec;
 $('#fcity').innerHTML=[...CITIES.map(x=>[x.id,x.n]),['general','أدلة عامة']].map(([i,n])=>`<option value="${i}"${i===c?' selected':''}>${n}</option>`).join('');
 const fill=()=>{const g=$('#fcity').value==='general';const S=g?GSECS:SECS;$('#fsec').innerHTML=Object.entries(S).map(([i,n])=>`<option value="${i}"${i===s?' selected':''}>${n}</option>`).join('')};fill();$('#fcity').onchange=fill;
-for(const k of['name','phone','map','note','src'])F.elements[k].value=d?d[k]||'':'';dlg.showModal()}
+for(const k of['name','phone','map','link','note','src'])F.elements[k].value=d?d[k]||'':'';$('#ffile').value='';delFile=false;showCur();dlg.showModal()}
+let delFile=false;function showCur(){const f=editing&&editing.file&&!delFile?editing.file:null;$('#fcur').innerHTML=f?`الملف الحالي: ${esc(f.name)} <button type="button" id="frm" style="border:0;background:none;color:var(--brown);text-decoration:underline;cursor:pointer;font:inherit">إزالة</button>`:'';if(f)$('#frm').onclick=()=>{delFile=true;showCur()}}
+const readB64=f=>new Promise((ok,no)=>{const R=new FileReader();R.onload=()=>ok(String(R.result).split(',')[1]);R.onerror=no;R.readAsDataURL(f)});
 F.addEventListener('submit',async e=>{e.preventDefault();if(!db){$('#ferr').textContent='الحفظ المشترك غير مفعّل بعد.';return}
-const o={};for(const k of['city','sec','name','phone','map','note','src'])o[k]=F.elements[k].value.trim();
+const o={};for(const k of['city','sec','name','phone','map','link','note','src'])o[k]=F.elements[k].value.trim();
+if(o.link&&!/^https:\/\//.test(o.link)){$('#ferr').textContent='رابط الملف يجب أن يبدأ بـ https://';return}
+const nf=$('#ffile').files[0];if(nf&&nf.size>600*1024){$('#ferr').textContent='الملف أكبر من ٦٠٠ كيلوبايت. ارفعه على قوقل درايف وضع رابطه في خانة الرابط.';return}
+if(nf)o.file={name:nf.name,type:nf.type||'application/octet-stream',size:nf.size,data:await readB64(nf)};else if(delFile)o.file=null;
 if(o.map&&!/^https:\/\//.test(o.map)){$('#ferr').textContent='رابط الموقع يجب أن يبدأ بـ https://';return}
 o.updated=Date.now();$('#fsave').disabled=true;
 try{if(editing)await db.doc('items/'+editing.id).set({...(({id,...r})=>r)(editing),...o,created:editing.created||o.updated});else{o.created=o.updated;await db.collection('items').add(o)}dlg.close()}
@@ -166,6 +174,7 @@ if(b.dataset.h!=null)location.hash=b.dataset.h;
 else if(b.dataset.add){const[c,s]=b.dataset.add.split('|');openForm(null,c,s)}
 else if(b.dataset.edit){openForm(items.find(d=>d.id===b.dataset.edit))}
 else if(b.dataset.f!=null){filt=b.dataset.f;render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;const d=items.find(x=>x.id===b.dataset.dl);if(!d||!d.file)return;const bin=atob(d.file.data),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const url=URL.createObjectURL(new Blob([u8],{type:d.file.type}));const a=document.createElement('a');a.href=url;a.download=d.file.name||'file';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)});
 $('#q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();if(q&&location.hash&&!location.hash.startsWith('#home')&&!location.hash.startsWith('#all')&&!location.hash.startsWith('#general')&&!location.hash.startsWith('#city'))location.hash='home';render()});
 const md=$('#mode');const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const paint=()=>{const d=isDark();md.textContent=d?'☀':'☾';md.setAttribute('aria-label',d?'الوضع النهاري':'الوضع الليلي')};paint();
